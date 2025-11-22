@@ -1,9 +1,12 @@
 Práctica#3
 
-Los montículos mínimos (min-heaps) son fundamentales para acelerar el algoritmo de Dijkstra.
+En Dijkstra se busca el camino más corto en un grafo, y para eso siempre se necesita saber cuál es el nodo
+pendiente con la distancia más pequeña. En vez de buscar ese nodo a mano (que sería lento), se usa un
+montículo mínimo, porque ahí el elemento más pequeño siempre está en la raíz.
 
-Este algoritmo busca el camino más corto desde un nodo origen hacia todos los demás en un grafo. En cada paso, Dijkstra necesita seleccionar el nodo con la menor distancia conocida hasta el momento. Buscar ese mínimo en una lista normal sería O(n), pero con un min-heap se puede obtener en O(1) y actualizar en O(log n).
+El montículo permite insertar o actualizar distancias y reordenarse rápido, usando upHeapify o downHeapify.
+Así, cada vez que Dijkstra necesita el siguiente nodo más barato, lo obtiene en O(log n), sin revisar toda
+la lista.
 
-Cada vez que se actualizan las distancias, el min-heap permite insertar y extraer el siguiente nodo más prometedor de forma eficiente. Por eso, Dijkstra se implementa típicamente usando un min-heap como cola de prioridad.
-
-Sin montículo, el algoritmo sería mucho más lento y no sería práctico para grafos grandes.
+En resumen: el montículo mínimo hace que Dijkstra sea eficiente, porque le permite avanzar siempre tomando
+el camino más corto disponible sin tener que buscarlo manualmente.
